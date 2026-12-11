@@ -19,6 +19,25 @@
             </button>
         </form>
 
+        <h2>Registrar Descarte</h2>
+
+        @foreach($errors->all() as $erro)
+            <p>{{ $erro }}</p>
+        @endforeach
+
+        <form method="POST" onsubmit="this.action = '{{ url('/pontos') }}/' + this.ponto.value + '/descartes'">
+            @csrf
+            <select name="ponto" required>
+                <option value="">Escolha o ponto</option>
+                @foreach($pontos as $ponto)
+                    <option value="{{ $ponto->id }}">{{ $ponto->nome }}</option>
+                @endforeach
+            </select>
+            <input type="text" name="cidadao_nome" placeholder="Nome do Cidadão" required>
+            <input type="number" name="peso_kg" placeholder="Peso (kg)" step="0.01" min="0.01" required>
+            <button type="submit">Registrar Descarte</button>
+        </form>
+
         <table class="w-full border-collapse border">
             <thead>
                 <tr class="bg-gray-200">
@@ -26,6 +45,7 @@
                     <th class="border p-2 text-left">Bairro</th>
                     <th class="border p-2 text-left">Resíduo</th>
                     <th class="border p-2 text-center">Status</th>
+                    <th class="border p-2 text-left">Total Arrecadado (kg)</th>
                 </tr>
             </thead>
             <tbody>
@@ -35,6 +55,7 @@
                     <td class="border p-2">{{ $ponto->bairro }}</td>
                     <td class="border p-2">{{ $ponto->tipo_residuo }}</td>
                     <td class="border p-2 text-center">{{ $ponto->ativo ? 'Ativo' : 'Inativo' }}</td>
+                    <td class="border p-2">{{ number_format($ponto->descartes_sum_peso_kg ?? 0, 2, ',', '.') }}</td>
                 </tr>
                 @endforeach
             </tbody>
