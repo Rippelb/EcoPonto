@@ -63,7 +63,7 @@ Acesse no navegador: **http://127.0.0.1:8000**
 ```mermaid
 erDiagram
     PONTO_COLETA {
-        int id PK
+        int id Primary key
         string nome
         string bairro
         string tipo_residuo
@@ -77,5 +77,5 @@ erDiagram
         decimal peso_kg
     }
 
-    PONTO_COLETA ||--o{ DESCARTE : recebe
+    PONTO_COLETA { DESCARTE : recebe
 ```
