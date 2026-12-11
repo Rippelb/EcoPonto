@@ -2,9 +2,24 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\PontoColeta;
 use Illuminate\Http\Request;
 
 class DescarteController extends Controller
 {
-    //
+    public function store(Request $request, PontoColeta $ponto)
+    {
+        $dados = $request->validate([
+            'cidadao_nome' => 'required|string|max:255',
+            'peso_kg' => 'required|numeric|gt:0|max:999999.99',
+        ]);
+
+        if (! $ponto->ativo) {
+            return back()->withErrors('Não é possível registrar descarte em um ponto inativo.');
+        }
+
+        $ponto->descartes()->create($dados);
+
+        return redirect()->route('pontos.index');
+    }
 }
