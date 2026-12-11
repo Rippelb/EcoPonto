@@ -47,20 +47,18 @@ Acesse no navegador: **http://127.0.0.1:8000**
 
 ---
 
-## Documentação da Evolução *(Preencher durante exame)*
+## Documentação da Evolução
 
 ### 1. Requisitos Funcionais (RF)
 
-* **RF01:** *(Descreva aqui o primeiro requisito funcional)*
-* **RF02:** *(Descreva aqui o segundo requisito funcional)*
+* **RF01:** O sistema deve permitir registrar um descarte, informando o ponto de coleta, o nome do cidadão e o peso em kg.
+* **RF02:** O sistema deve exibir, na listagem, o total arrecadado (kg) de cada ponto de coleta.
 
 ### 2. Regra de Negócio (RN)
 
-* **RN01:** *(Descreva aqui a regra de negócio implementada)*
+* **RN01:** Não é permitido registrar descartes em pontos de coleta inativos.
 
 ### 3. Diagrama Entidade-Relacionamento (DER)
-
-*(Atualize o diagrama abaixo incluindo a entidade `DESCARTE` e seu relacionamento com `PONTO_COLETA`)*
 
 ```mermaid
 erDiagram
@@ -72,4 +70,12 @@ erDiagram
         boolean ativo
     }
 
+    DESCARTE {
+        int id PK
+        int ponto_coleta_id FK
+        string cidadao_nome
+        decimal peso_kg
+    }
+
+    PONTO_COLETA ||--o{ DESCARTE : recebe
 ```
